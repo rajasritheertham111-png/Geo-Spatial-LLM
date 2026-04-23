@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoSpatial LLM Agent</title>
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Professional Landing Screen -->
+  <div id="landing-screen">
+    <div class="landing-content glass-panel">
+      <h1 class="landing-title">GeoSpatial LLM</h1>
+      <p class="landing-subtitle">Spatial Intelligence</p>
+      <button id="enter-btn" class="glow-btn">ENTER</button>
+    </div>
+    <div class="landing-background"></div>
+  </div>
+
+  <!-- Overlay UI for Agent Interaction (Hidden until Enter) -->
+  <div id="ui-layer" style="opacity: 0; pointer-events: none; transition: opacity 1s ease;">
+    <header class="glass-header">
+      <h1>GeoSpatial LLM <span class="badge">Spatial Intelligence Agent</span></h1>
+    </header>
+
+    <main class="chat-container glass-panel">
+      <div class="chat-history" id="chat-history">
+        <div class="message system">
+          System Initialized. Awaiting query. (e.g. "Show me a 3D floor plan for the board room")
+        </div>
+      </div>
+      <form class="chat-input-form" id="chat-form">
+        <input type="text" id="query-input" placeholder="Ask 'What' and 'Where'..." autocomplete="off" />
+        <button type="button" class="submit-btn" id="gallery-btn"
+          style="background:var(--bg-card); border: 1px solid var(--accent-light);">Gallery</button>
+        <button type="submit" class="submit-btn">Send</button>
+      </form>
+    </main>
+
+    <div class="status-indicator">
+      <div class="status-dot green"></div> DB Connected
+      <div class="status-dot green"></div> Agent Ready
+    </div>
+  </div>
+
+  <!-- WebXR / A-Frame Scene -->
+  <a-scene embedded loading-screen="dotsColor: #00ff00; backgroundColor: #111">
+    <a-assets>
+      <!-- Place mesh materials and other assets here -->
+      <a-mixin id="building-mesh" material="color: #4CAF50; opacity: 0.8; transparent: true"></a-mixin>
+    </a-assets>
+
+    <!-- Environment -->
+    <a-sky color="#0f172a"></a-sky>
+    <!-- Base Grid -->
+    <a-grid position="0 -0.1 0" src="https://cdn.aframe.io/a-painter/images/floor.jpg"></a-grid>
+
+    <!-- Dynamic Data Container -->
+    <a-entity id="spatial-data-container" position="0 0 -5"></a-entity>
+
+    <!-- Camera rig -->
+    <a-entity id="rig" position="0 1.6 0">
+      <a-camera id="camera" look-controls wasd-controls position="0 0 0">
+        <a-cursor color="#ffffff" raycaster="objects: .clickable"
+          animation__click="property: scale; from: 0.1 0.1 0.1; to: 1 1 1; easing: easeInCubic; dur: 150; startEvents: click"
+          animation__fusing="property: scale; from: 1 1 1; to: 0.1 0.1 0.1; easing: easeInCubic; dur: 1500; startEvents: fusing">
+        </a-cursor>
+      </a-camera>
+      <a-entity oculus-touch-controls="hand: left"></a-entity>
+      <a-entity oculus-touch-controls="hand: right"></a-entity>
+    </a-entity>
+
+    <!-- Lighting -->
+    <a-light type="ambient" color="#334155"></a-light>
+    <a-light type="directional" position="-1 1 1" color="#f8fafc" intensity="0.8"></a-light>
+  </a-scene>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
